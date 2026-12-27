@@ -1,4 +1,4 @@
-/* ************************************************************************** */
+ls/* ************************************************************************** */
 /*                                                                            */
 /*                                                        :::      ::::::::   */
 /*   push_swap_checker.h                                :+:      :+:    :+:   */
@@ -46,6 +46,13 @@ typedef struct s_ps
 
 char	**get_inputs(int ac, char **av, int *new_ac);
 void	free_arr(char **list, int k);
+void	free_stack (t_ps *ps);
+int		ft_isspace(char str);
+int		word_len(char *str);
+char	*ft_strndup(char *str, int n);
+int		words_count(char *str);
+int		inputs_count(int ac, char **av);
+void	init_ps(t_ps *ps);
 
 
 #endif

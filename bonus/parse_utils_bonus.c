@@ -5,86 +5,82 @@
 /*                                                    +:+ +:+         +:+     */
 /*   By: ltabbiz <marvin@42.fr>                     +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
-/*   Created: 2026/12/26 23:18:08 by ltabbiz           #+#    #+#             */
-/*   Updated: 2026/12/27 00:42:02 by ltabbiz          ###   ########.fr       */
+/*   Created: 2026/12/27 21:03:23 by ltabbiz           #+#    #+#             */
+/*   Updated: 2026/12/27 22:18:08 by ltabbiz          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "header/get_next_line.h"
 #include "header/push_swap_checker.h"
 
-void	free_arr(char **list, int k)
+int	ft_isspace(char str)
+{
+	return(str == ' ' || (str >= 9 && str <= 13));
+}
+
+int	word_len(char *str)
 {
 	int	i;
 
 	i = 0;
-	while (i < k)
-	{
-		free(list[i]);
+	if (ft_isspace(str))
 		i++;
-	}
-	free(list);
+	while (str[i] && !ft_isspace(str))
+		i++;
+	return (i);
 }
 
-static int	has_empty_arg(int ac, char **av)
+char	*ft_strndup(char *str, int n)
+{
+	char	*dup;
+	int		i;
+
+	dup = malloc(n + 1);
+	if (!dup)
+		return (NULL);
+	i = 0;
+	while (i < n)
+	{
+		dup[i] = str[i];
+		i++;
+	}
+	dup[i] = '\0';
+	return (dup);
+}
+int	words_count(char *str)
+{
+	int	found;
+	int	count;
+	int	i;
+
+	i = 0;
+	found = 0;
+	count = 0;
+	while(str[i])
+	{
+		if (ft_isspace(str[i]))
+			found = 0;
+		else if (found == 0)
+		{
+			found = 1;
+			count++;
+		}
+		i++;
+	}
+	return (count);
+}
+
+int	inputs_count(int ac, char **av)
 {
 	int	i;
+	int	count;
 
 	i = 1;
-	while (i < ac)
+	count = 0;
+	while(i < ac)
 	{
-		if (word_count(av[i]) == 0)
-			return (-1);
-		i++;
+		count += words_count(av[i]);
+		i++;	
 	}
-	return (0);
-}
-
-static int	add_words(char *av, char **list, int *k)
-{
-	int i;
-	int	len;
-
-	i = 0;
-	while (av[i])
-	{
-		if (av[i] == ' ' || (av[i] <= 13 && av[i] >= 9))
-			i++;
-		else
-		{
-			len = word_len(av + i);
-			list[*k] = ft_strdup(av + i, len);
-			if (!list[*k])
-				return (-1);
-			*k++;
-			
-		}
-	}
-}
-
-char	**get_inputs(int ac, char **av, int *new_ac)
-{
-    char	**list;
-    int		i;
-    int		k;
-
-	if (has_empty_arg(ac, av) < 0)
-		return (NULL);
-    list = malloc(sizeof(char *) * (inputs_count(ac, av) + 1));
-    if (!list)
-        return (NULL);
-    i = 1;
-    k = 0;
-    while (i < ac)
-    {
-        if (add_words(av[i], list, &k) < 0)
-        {
-            free_arr(list, k);
-            return (NULL);
-        }
-        i++;
-    }
-    list[k] = '\0';
-    *new_ac = k;
-    return (list);
+	return (count);
 }

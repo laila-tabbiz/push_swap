@@ -13,6 +13,10 @@ ls/* ************************************************************************** 
 #ifndef PUSH_SWAP_CHECKER_H
 # define PUSH_SWAP_CHECKER_H
 
+# include <stdlib.h>
+# include <unistd.h>
+# include <limits.h>
+
 typedef struct s_stack
 {
 	int	*data;

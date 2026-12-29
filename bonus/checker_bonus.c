@@ -6,7 +6,7 @@
 /*   By: ltabbiz <ltabbiz@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/26 22:39:40 by ltabbiz           #+#    #+#             */
-/*   Updated: 2026/12/29 07:50:07 by ltabbiz          ###   ########.fr       */
+/*   Updated: 2026/12/29 08:07:53 by ltabbiz          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -47,7 +47,7 @@ int	main(int argc, char **argv)
 	if (!ps)
 		return (exit_error(NULL, new_list, new_ac));
 	init_ps(ps);
-	input_count = inputs_cherker(new_list);
+	input_count = inputs_checker(new_list);
 	if (input_count <= 0 || allocate_stack(ps, input_count) < 0
 		|| push_number (new_list, new_ac, ps) < 0)
 		return (exit_error(ps, new_list, new_ac));

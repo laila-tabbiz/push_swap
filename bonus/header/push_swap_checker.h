@@ -6,7 +6,7 @@
 /*   By: ltabbiz <ltabbiz@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/26 21:42:51 by ltabbiz           #+#    #+#             */
-/*   Updated: 2026/12/29 07:58:57 by ltabbiz          ###   ########.fr       */
+/*   Updated: 2026/12/29 08:09:19 by ltabbiz          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -73,7 +73,7 @@ int		words_count(char *str);
 int		inputs_count(int ac, char **av);
 void	stack_push(int value, t_stack *s);
 int		stack_get(t_stack *s, int index);
-void	pop_stack(t_stack *s);
+int		pop_stack(t_stack *s);
 void	swap_stack(t_stack *s);
 void	rotate_stack(t_stack *s);
 void	r_rotate_stack(t_stack *s);

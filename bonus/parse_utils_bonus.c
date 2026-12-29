@@ -6,7 +6,7 @@
 /*   By: ltabbiz <ltabbiz@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/27 21:03:23 by ltabbiz           #+#    #+#             */
-/*   Updated: 2026/12/29 07:56:38 by ltabbiz          ###   ########.fr       */
+/*   Updated: 2026/12/29 08:10:36 by ltabbiz          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -23,9 +23,9 @@ int	word_len(char *str)
 	int	i;
 
 	i = 0;
-	if (ft_isspace(str))
+	if (ft_isspace(str[i]))
 		i++;
-	while (str[i] && !ft_isspace(str))
+	while (str[i] && !ft_isspace(str[i]))
 		i++;
 	return (i);
 }

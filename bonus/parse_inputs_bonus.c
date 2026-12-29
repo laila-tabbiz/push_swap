@@ -6,7 +6,7 @@
 /*   By: ltabbiz <ltabbiz@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/26 23:18:08 by ltabbiz           #+#    #+#             */
-/*   Updated: 2026/12/29 07:55:02 by ltabbiz          ###   ########.fr       */
+/*   Updated: 2026/12/29 08:10:05 by ltabbiz          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -33,7 +33,7 @@ static int	has_empty_arg(int ac, char **av)
 	i = 1;
 	while (i < ac)
 	{
-		if (word_count(av[i]) == 0)
+		if (words_count(av[i]) == 0)
 			return (-1);
 		i++;
 	}
@@ -56,7 +56,7 @@ static int	add_words(char *av, char **list, int *k)
 			list[*k] = ft_strndup(av + i, len);
 			if (!list[*k])
 				return (-1);
-			*k++;
+			(*k)++;
 			i += len;
 		}
 	}

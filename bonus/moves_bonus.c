@@ -6,7 +6,7 @@
 /*   By: ltabbiz <ltabbiz@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/28 17:34:14 by ltabbiz           #+#    #+#             */
-/*   Updated: 2026/12/29 07:52:15 by ltabbiz          ###   ########.fr       */
+/*   Updated: 2026/12/29 08:08:13 by ltabbiz          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -96,7 +96,7 @@ int	check_moves(t_ps *ps)
 		return (-2);
 	if (ps->b.size != 0)
 		return (-1);
-	if (comput_disorder(&ps->a) != 0)
+	if (compute_disorder(&ps->a) != 0)
 		return (-1);
 	return (0);
 }

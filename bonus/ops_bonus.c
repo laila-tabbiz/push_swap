@@ -6,7 +6,7 @@
 /*   By: ltabbiz <ltabbiz@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/29 05:49:58 by ltabbiz           #+#    #+#             */
-/*   Updated: 2026/12/29 07:25:33 by ltabbiz          ###   ########.fr       */
+/*   Updated: 2026/12/29 08:07:20 by ltabbiz          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -24,9 +24,9 @@ void	op_swapes(t_ps *ps, t_op op)
 void	op_pushes(t_ps *ps, t_op op)
 {
 	if (op == OP_PA && ps->b.size > 0)
-		stack_push(pop_stack(&ps->b), ps->a);
+		stack_push(pop_stack(&ps->b), &ps->a);
 	if (op == OP_PB && ps->a.size > 0)
-		stack_push(pop_stack(&ps->a), ps->b);
+		stack_push(pop_stack(&ps->a), &ps->b);
 }
 
 void	op_rotations(t_ps *ps, t_op op)
@@ -47,8 +47,8 @@ void	op_rrotations(t_ps *ps, t_op op)
 
 void	op(t_ps *ps, t_op op)
 {
-	op_push(ps, op);
-	op_swap(ps, op);
+	op_pushes(ps, op);
+	op_swapes(ps, op);
 	op_rotations(ps, op);
 	op_rrotations(ps, op);
 }

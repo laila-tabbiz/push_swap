@@ -6,7 +6,7 @@
 /*   By: ltabbiz <ltabbiz@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/28 17:02:47 by ltabbiz           #+#    #+#             */
-/*   Updated: 2026/12/29 07:44:09 by ltabbiz          ###   ########.fr       */
+/*   Updated: 2026/12/29 08:08:58 by ltabbiz          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -27,7 +27,7 @@ int	stack_get(t_stack *s, int index)
 	return (s->data[(s->head + index) % s->cap]);
 }
 
-void	pop_stack(t_stack *s)
+int	pop_stack(t_stack *s)
 {
 	int	value;
 

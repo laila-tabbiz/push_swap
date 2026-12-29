@@ -6,7 +6,7 @@
 /*   By: ltabbiz <ltabbiz@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/29 06:04:37 by ltabbiz           #+#    #+#             */
-/*   Updated: 2026/12/29 07:47:00 by ltabbiz          ###   ########.fr       */
+/*   Updated: 2026/12/29 08:14:22 by ltabbiz          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -42,6 +42,6 @@ void	r_rotate_stack(t_stack *s)
 	if (s->size < 2)
 		return ;
 	v = stack_get(s, s->size - 1);
-	s->head = (s->head - 1) % s->cap;
+	s->head = (s->head - 1 + s->cap) % s->cap;
 	s->data[s->head] = v;
 }

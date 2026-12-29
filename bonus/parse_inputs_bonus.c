@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   parse_inputs_bonus.c                               :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: ltabbiz <marvin@42.fr>                     +#+  +:+       +#+        */
+/*   By: ltabbiz <ltabbiz@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/26 23:18:08 by ltabbiz           #+#    #+#             */
-/*   Updated: 2026/12/27 22:14:44 by ltabbiz          ###   ########.fr       */
+/*   Updated: 2026/12/29 07:55:02 by ltabbiz          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -42,7 +42,7 @@ static int	has_empty_arg(int ac, char **av)
 
 static int	add_words(char *av, char **list, int *k)
 {
-	int i;
+	int	i;
 	int	len;
 
 	i = 0;
@@ -65,27 +65,27 @@ static int	add_words(char *av, char **list, int *k)
 
 char	**get_inputs(int ac, char **av, int *new_ac)
 {
-    char	**list;
-    int		i;
-    int		k;
+	char	**list;
+	int		i;
+	int		k;
 
 	if (has_empty_arg(ac, av) < 0)
 		return (NULL);
-    list = malloc(sizeof(char *) * (inputs_count(ac, av) + 1));
-    if (!list)
-        return (NULL);
-    i = 1;
-    k = 0;
-    while (i < ac)
-    {
-        if (add_words(av[i], list, &k) < 0)
-        {
-            free_arr(list, k);
-            return (NULL);
-        }
-        i++;
-    }
-    list[k] = '\0';
-    *new_ac = k;
-    return (list);
+	list = malloc(sizeof(char *) * (inputs_count(ac, av) + 1));
+	if (!list)
+		return (NULL);
+	i = 1;
+	k = 0;
+	while (i < ac)
+	{
+		if (add_words(av[i], list, &k) < 0)
+		{
+			free_arr(list, k);
+			return (NULL);
+		}
+		i++;
+	}
+	list[k] = '\0';
+	*new_ac = k;
+	return (list);
 }

@@ -3,13 +3,12 @@
 /*                                                        :::      ::::::::   */
 /*   get_next_line.h                                    :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: ltabbiz <marvin@42.fr>                     +#+  +:+       +#+        */
+/*   By: ltabbiz <ltabbiz@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/26 21:42:34 by ltabbiz           #+#    #+#             */
-/*   Updated: 2026/12/26 21:42:37 by ltabbiz          ###   ########.fr       */
+/*   Updated: 2026/12/29 07:59:19 by ltabbiz          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
-
 
 #ifndef GET_NEXT_LINE_H
 # define GET_NEXT_LINE_H

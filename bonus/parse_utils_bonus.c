@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   parse_utils_bonus.c                                :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: ltabbiz <marvin@42.fr>                     +#+  +:+       +#+        */
+/*   By: ltabbiz <ltabbiz@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/27 21:03:23 by ltabbiz           #+#    #+#             */
-/*   Updated: 2026/12/27 22:18:08 by ltabbiz          ###   ########.fr       */
+/*   Updated: 2026/12/29 07:56:38 by ltabbiz          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -15,7 +15,7 @@
 
 int	ft_isspace(char str)
 {
-	return(str == ' ' || (str >= 9 && str <= 13));
+	return (str == ' ' || (str >= 9 && str <= 13));
 }
 
 int	word_len(char *str)
@@ -47,6 +47,7 @@ char	*ft_strndup(char *str, int n)
 	dup[i] = '\0';
 	return (dup);
 }
+
 int	words_count(char *str)
 {
 	int	found;
@@ -56,7 +57,7 @@ int	words_count(char *str)
 	i = 0;
 	found = 0;
 	count = 0;
-	while(str[i])
+	while (str[i])
 	{
 		if (ft_isspace(str[i]))
 			found = 0;
@@ -77,10 +78,10 @@ int	inputs_count(int ac, char **av)
 
 	i = 1;
 	count = 0;
-	while(i < ac)
+	while (i < ac)
 	{
 		count += words_count(av[i]);
-		i++;	
+		i++;
 	}
 	return (count);
 }

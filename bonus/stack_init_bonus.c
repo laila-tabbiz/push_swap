@@ -3,24 +3,15 @@
 /*                                                        :::      ::::::::   */
 /*   stack_init_bonus.c                                 :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: ltabbiz <ltabbiz@student.42.fr>            +#+  +:+       +#+        */
+/*   By: ltabbiz <marvin@42.fr>                     +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
-/*   Created: 2026/12/27 22:25:15 by ltabbiz           #+#    #+#             */
-/*   Updated: 2026/12/29 07:57:14 by ltabbiz          ###   ########.fr       */
+/*   Created: 2027/01/01 20:39:13 by ltabbiz           #+#    #+#             */
+/*   Updated: 2027/01/01 20:39:14 by ltabbiz          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
-#include "header/get_next_line.h"
 #include "header/push_swap_checker.h"
-
-void	free_stack(t_ps *ps)
-{
-	if (!ps)
-		return ;
-	free(ps->a.data);
-	free(ps->b.data);
-	free(ps);
-}
+#include "header/get_next_line.h"
 
 void	init_ps(t_ps *ps)
 {
@@ -34,7 +25,7 @@ void	init_ps(t_ps *ps)
 	ps->b.cap = 0;
 }
 
-int	allocate_stack(t_ps *ps, int input_count)
+int	allocate_stack(t_ps *ps, size_t input_count)
 {
 	ps->a.data = malloc(sizeof(int) * input_count);
 	if (!(ps->a.data))
@@ -49,4 +40,13 @@ int	allocate_stack(t_ps *ps, int input_count)
 	ps->a.cap = input_count;
 	ps->b.cap = input_count;
 	return (0);
+}
+
+void	free_stack(t_ps *ps)
+{
+	if (!ps)
+		return ;
+	free(ps->a.data);
+	free(ps->b.data);
+	free(ps);
 }

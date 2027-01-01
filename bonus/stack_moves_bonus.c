@@ -3,15 +3,15 @@
 /*                                                        :::      ::::::::   */
 /*   stack_moves_bonus.c                                :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: ltabbiz <ltabbiz@student.42.fr>            +#+  +:+       +#+        */
+/*   By: ltabbiz <marvin@42.fr>                     +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
-/*   Created: 2026/12/29 06:04:37 by ltabbiz           #+#    #+#             */
-/*   Updated: 2026/12/29 08:14:22 by ltabbiz          ###   ########.fr       */
+/*   Created: 2027/01/01 20:41:49 by ltabbiz           #+#    #+#             */
+/*   Updated: 2027/01/01 20:42:06 by ltabbiz          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
-#include "header/get_next_line.h"
 #include "header/push_swap_checker.h"
+#include "header/get_next_line.h"
 
 void	swap_stack(t_stack *s)
 {
@@ -32,7 +32,7 @@ void	rotate_stack(t_stack *s)
 		return ;
 	v = stack_get(s, 0);
 	s->head = (s->head + 1) % s->cap;
-	s->data[(s->head + s->size -1) % s->cap] = v;
+	s->data[(s->head + s->size - 1) % s->cap] = v;
 }
 
 void	r_rotate_stack(t_stack *s)

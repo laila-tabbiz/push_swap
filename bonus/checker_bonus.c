@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   checker_bonus.c                                    :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: ltabbiz <ltabbiz@student.42.fr>            +#+  +:+       +#+        */
+/*   By: ltabbiz <marvin@42.fr>                     +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
-/*   Created: 2026/12/26 22:39:40 by ltabbiz           #+#    #+#             */
-/*   Updated: 2026/12/29 08:07:53 by ltabbiz          ###   ########.fr       */
+/*   Created: 2027/01/01 20:37:08 by ltabbiz           #+#    #+#             */
+/*   Updated: 2027/01/01 20:37:13 by ltabbiz          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -49,7 +49,7 @@ int	main(int argc, char **argv)
 	init_ps(ps);
 	input_count = inputs_checker(new_list);
 	if (input_count <= 0 || allocate_stack(ps, input_count) < 0
-		|| push_number (new_list, new_ac, ps) < 0)
+		|| push_number(new_list, new_ac, ps) < 0)
 		return (exit_error(ps, new_list, new_ac));
 	free_arr(new_list, new_ac);
 	if (check_double(ps) < 0)

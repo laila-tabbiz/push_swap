@@ -3,31 +3,67 @@
 /*                                                        :::      ::::::::   */
 /*   parse_utils_bonus.c                                :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: ltabbiz <ltabbiz@student.42.fr>            +#+  +:+       +#+        */
+/*   By: ltabbiz <marvin@42.fr>                     +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
-/*   Created: 2026/12/27 21:03:23 by ltabbiz           #+#    #+#             */
-/*   Updated: 2026/12/29 08:10:36 by ltabbiz          ###   ########.fr       */
+/*   Created: 2027/01/01 20:38:56 by ltabbiz           #+#    #+#             */
+/*   Updated: 2027/01/01 20:38:58 by ltabbiz          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
-#include "header/get_next_line.h"
 #include "header/push_swap_checker.h"
+#include "header/get_next_line.h"
 
 int	ft_isspace(char str)
 {
 	return (str == ' ' || (str >= 9 && str <= 13));
 }
 
-int	word_len(char *str)
+int	word_count(char *str)
 {
+	int	found;
+	int	count;
 	int	i;
 
+	found = 0;
+	count = 0;
 	i = 0;
-	if (ft_isspace(str[i]))
+	while (str[i])
+	{
+		if (ft_isspace(str[i]))
+			found = 0;
+		else if (found == 0)
+		{
+			found = 1;
+			count++;
+		}
 		i++;
-	while (str[i] && !ft_isspace(str[i]))
+	}
+	return (count);
+}
+
+int	inputs_count(int ac, char **av)
+{
+	int	count;
+	int	i;
+
+	count = 0;
+	i = 1;
+	while (i < ac)
+	{
+		count += word_count(av[i]);
 		i++;
-	return (i);
+	}
+	return (count);
+}
+
+int	word_len(char *str)
+{
+	int	len;
+
+	len = 0;
+	while (str[len] && !ft_isspace(str[len]))
+		len++;
+	return (len);
 }
 
 char	*ft_strndup(char *str, int n)
@@ -46,42 +82,4 @@ char	*ft_strndup(char *str, int n)
 	}
 	dup[i] = '\0';
 	return (dup);
-}
-
-int	words_count(char *str)
-{
-	int	found;
-	int	count;
-	int	i;
-
-	i = 0;
-	found = 0;
-	count = 0;
-	while (str[i])
-	{
-		if (ft_isspace(str[i]))
-			found = 0;
-		else if (found == 0)
-		{
-			found = 1;
-			count++;
-		}
-		i++;
-	}
-	return (count);
-}
-
-int	inputs_count(int ac, char **av)
-{
-	int	i;
-	int	count;
-
-	i = 1;
-	count = 0;
-	while (i < ac)
-	{
-		count += words_count(av[i]);
-		i++;
-	}
-	return (count);
 }

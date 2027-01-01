@@ -3,17 +3,17 @@
 /*                                                        :::      ::::::::   */
 /*   ops_bonus.c                                        :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: ltabbiz <ltabbiz@student.42.fr>            +#+  +:+       +#+        */
+/*   By: ltabbiz <marvin@42.fr>                     +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
-/*   Created: 2026/12/29 05:49:58 by ltabbiz           #+#    #+#             */
-/*   Updated: 2026/12/29 08:07:20 by ltabbiz          ###   ########.fr       */
+/*   Created: 2027/01/01 20:38:35 by ltabbiz           #+#    #+#             */
+/*   Updated: 2027/01/01 20:38:36 by ltabbiz          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
-#include "header/get_next_line.h"
 #include "header/push_swap_checker.h"
+#include "header/get_next_line.h"
 
-void	op_swapes(t_ps *ps, t_op op)
+void	op_swaps(t_ps *ps, t_op op)
 {
 	if (op == OP_SA || op == OP_SS)
 		swap_stack(&ps->a);
@@ -21,7 +21,7 @@ void	op_swapes(t_ps *ps, t_op op)
 		swap_stack(&ps->b);
 }
 
-void	op_pushes(t_ps *ps, t_op op)
+void	op_pushes(t_ps *ps, int op)
 {
 	if (op == OP_PA && ps->b.size > 0)
 		stack_push(pop_stack(&ps->b), &ps->a);
@@ -48,7 +48,7 @@ void	op_rrotations(t_ps *ps, t_op op)
 void	op(t_ps *ps, t_op op)
 {
 	op_pushes(ps, op);
-	op_swapes(ps, op);
+	op_swaps(ps, op);
 	op_rotations(ps, op);
 	op_rrotations(ps, op);
 }

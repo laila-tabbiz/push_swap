@@ -3,15 +3,15 @@
 /*                                                        :::      ::::::::   */
 /*   stack_bonus.c                                      :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: ltabbiz <ltabbiz@student.42.fr>            +#+  +:+       +#+        */
+/*   By: ltabbiz <marvin@42.fr>                     +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
-/*   Created: 2026/12/28 17:02:47 by ltabbiz           #+#    #+#             */
-/*   Updated: 2026/12/29 08:08:58 by ltabbiz          ###   ########.fr       */
+/*   Created: 2027/01/01 20:41:25 by ltabbiz           #+#    #+#             */
+/*   Updated: 2027/01/01 20:41:27 by ltabbiz          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
-#include "header/get_next_line.h"
 #include "header/push_swap_checker.h"
+#include "header/get_next_line.h"
 
 void	stack_push(int value, t_stack *s)
 {

@@ -1,16 +1,16 @@
 /* ************************************************************************** */
 /*                                                                            */
 /*                                                        :::      ::::::::   */
-/*   get_next_line_utils.c                              :+:      :+:    :+:   */
+/*   get_next_line_utils_bonus.c                        :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
 /*   By: ltabbiz <marvin@42.fr>                     +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
-/*   Created: 2026/11/04 17:42:52 by mahadout          #+#    #+#             */
-/*   Updated: 2026/12/26 22:21:28 by ltabbiz          ###   ########.fr       */
+/*   Created: 2027/01/01 20:37:45 by ltabbiz           #+#    #+#             */
+/*   Updated: 2027/01/01 20:37:49 by ltabbiz          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
-#include "get_next_line.h"
+#include "header/get_next_line.h"
 
 size_t	ft_strlen(const char *str)
 {
@@ -56,7 +56,7 @@ char	*grow_buffer(char *buffer, size_t len, size_t *cap)
 	char	*new;
 	size_t	i;
 
-	*cap = 2 * len + BUFFER_SIZE + 1;
+	*cap = 2 * len + (size_t)BUFFER_SIZE + 1;
 	new = malloc(*cap);
 	if (!new)
 		return (free(buffer), NULL);

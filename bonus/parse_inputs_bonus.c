@@ -3,27 +3,27 @@
 /*                                                        :::      ::::::::   */
 /*   parse_inputs_bonus.c                               :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: ltabbiz <ltabbiz@student.42.fr>            +#+  +:+       +#+        */
+/*   By: ltabbiz <marvin@42.fr>                     +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
-/*   Created: 2026/12/26 23:18:08 by ltabbiz           #+#    #+#             */
-/*   Updated: 2026/12/29 08:10:05 by ltabbiz          ###   ########.fr       */
+/*   Created: 2027/01/01 20:41:07 by ltabbiz           #+#    #+#             */
+/*   Updated: 2027/01/01 20:41:09 by ltabbiz          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
-#include "header/get_next_line.h"
 #include "header/push_swap_checker.h"
+#include "header/get_next_line.h"
 
-void	free_arr(char **list, int k)
+void	free_arr(char **arr, int n)
 {
 	int	i;
 
 	i = 0;
-	while (i < k)
+	while (i < n)
 	{
-		free(list[i]);
+		free(arr[i]);
 		i++;
 	}
-	free(list);
+	free(arr);
 }
 
 static int	has_empty_arg(int ac, char **av)
@@ -33,31 +33,31 @@ static int	has_empty_arg(int ac, char **av)
 	i = 1;
 	while (i < ac)
 	{
-		if (words_count(av[i]) == 0)
-			return (-1);
+		if (word_count(av[i]) == 0)
+			return (1);
 		i++;
 	}
 	return (0);
 }
 
-static int	add_words(char *av, char **list, int *k)
+static int	add_words(char *arg, char **list, int *k)
 {
-	int	i;
+	int	j;
 	int	len;
 
-	i = 0;
-	while (av[i])
+	j = 0;
+	while (arg[j])
 	{
-		if (ft_isspace(av[i]))
-			i++;
+		if (ft_isspace(arg[j]))
+			j++;
 		else
 		{
-			len = word_len(av + i);
-			list[*k] = ft_strndup(av + i, len);
+			len = word_len(arg + j);
+			list[*k] = ft_strndup(arg + j, len);
 			if (!list[*k])
 				return (-1);
 			(*k)++;
-			i += len;
+			j += len;
 		}
 	}
 	return (0);
@@ -69,7 +69,7 @@ char	**get_inputs(int ac, char **av, int *new_ac)
 	int		i;
 	int		k;
 
-	if (has_empty_arg(ac, av) < 0)
+	if (has_empty_arg(ac, av))
 		return (NULL);
 	list = malloc(sizeof(char *) * (inputs_count(ac, av) + 1));
 	if (!list)
@@ -85,7 +85,7 @@ char	**get_inputs(int ac, char **av, int *new_ac)
 		}
 		i++;
 	}
-	list[k] = '\0';
+	list[k] = NULL;
 	*new_ac = k;
 	return (list);
 }

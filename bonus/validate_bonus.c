@@ -3,24 +3,24 @@
 /*                                                        :::      ::::::::   */
 /*   validate_bonus.c                                   :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: ltabbiz <ltabbiz@student.42.fr>            +#+  +:+       +#+        */
+/*   By: ltabbiz <marvin@42.fr>                     +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
-/*   Created: 2026/12/28 15:55:42 by ltabbiz           #+#    #+#             */
-/*   Updated: 2026/12/29 07:58:05 by ltabbiz          ###   ########.fr       */
+/*   Created: 2027/01/01 20:39:28 by ltabbiz           #+#    #+#             */
+/*   Updated: 2027/01/01 20:39:30 by ltabbiz          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
-#include "header/get_next_line.h"
 #include "header/push_swap_checker.h"
-
-int	ft_issign(char s)
-{
-	return (s == '+' || s == '-');
-}
+#include "header/get_next_line.h"
 
 int	ft_isdigit(char c)
 {
 	return (c >= '0' && c <= '9');
+}
+
+int	ft_issign(char c)
+{
+	return (c == '-' || c == '+');
 }
 
 int	validate_num(char *str)
@@ -39,10 +39,17 @@ int	validate_num(char *str)
 	return (0);
 }
 
+int	check_overflow(long result)
+{
+	if (result > (long)INT_MAX || result < (long)INT_MIN)
+		return (-1);
+	return (0);
+}
+
 long	ft_atoi(char *str)
 {
-	long	result;
 	int		sign;
+	long	result;
 	int		i;
 
 	i = 0;
@@ -62,11 +69,4 @@ long	ft_atoi(char *str)
 		i++;
 	}
 	return (result * sign);
-}
-
-int	check_overflow(long result)
-{
-	if (result > (long)INT_MAX || result < (long)INT_MIN)
-		return (-1);
-	return (0);
 }

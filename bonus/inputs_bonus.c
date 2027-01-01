@@ -3,26 +3,26 @@
 /*                                                        :::      ::::::::   */
 /*   inputs_bonus.c                                     :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: ltabbiz <ltabbiz@student.42.fr>            +#+  +:+       +#+        */
+/*   By: ltabbiz <marvin@42.fr>                     +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
-/*   Created: 2026/12/27 23:42:47 by ltabbiz           #+#    #+#             */
-/*   Updated: 2026/12/29 07:51:09 by ltabbiz          ###   ########.fr       */
+/*   Created: 2027/01/01 20:38:07 by ltabbiz           #+#    #+#             */
+/*   Updated: 2027/01/01 20:38:09 by ltabbiz          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
-#include "header/get_next_line.h"
 #include "header/push_swap_checker.h"
+#include "header/get_next_line.h"
 
-int	inputs_checker(char **new_list)
+int	inputs_checker(char **inputs_list)
 {
 	int	i;
 	int	count;
 
 	i = 0;
 	count = 0;
-	while (new_list[i])
+	while (inputs_list[i])
 	{
-		if (validate_num(new_list[i]) < 0)
+		if (validate_num(inputs_list[i]) < 0)
 			return (-1);
 		else
 			count++;

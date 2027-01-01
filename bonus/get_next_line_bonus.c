@@ -1,16 +1,16 @@
 /* ************************************************************************** */
 /*                                                                            */
 /*                                                        :::      ::::::::   */
-/*   get_next_line.c                                    :+:      :+:    :+:   */
+/*   get_next_line_bonus.c                              :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
 /*   By: ltabbiz <marvin@42.fr>                     +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
-/*   Created: 2026/11/04 17:17:35 by mahadout          #+#    #+#             */
-/*   Updated: 2026/12/26 22:23:05 by ltabbiz          ###   ########.fr       */
+/*   Created: 2027/01/01 20:40:27 by ltabbiz           #+#    #+#             */
+/*   Updated: 2027/01/01 20:40:29 by ltabbiz          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
-#include "get_next_line.h"
+#include "header/get_next_line.h"
 
 char	*fill_buffer(int fd, char *buffer)
 {

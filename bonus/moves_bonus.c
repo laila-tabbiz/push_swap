@@ -3,15 +3,15 @@
 /*                                                        :::      ::::::::   */
 /*   moves_bonus.c                                      :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: ltabbiz <ltabbiz@student.42.fr>            +#+  +:+       +#+        */
+/*   By: ltabbiz <marvin@42.fr>                     +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
-/*   Created: 2026/12/28 17:34:14 by ltabbiz           #+#    #+#             */
-/*   Updated: 2026/12/29 08:08:13 by ltabbiz          ###   ########.fr       */
+/*   Created: 2027/01/01 20:40:54 by ltabbiz           #+#    #+#             */
+/*   Updated: 2027/01/01 20:40:56 by ltabbiz          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
-#include "header/get_next_line.h"
 #include "header/push_swap_checker.h"
+#include "header/get_next_line.h"
 
 int	ft_strcmp(char *s1, char *s2)
 {
@@ -25,10 +25,10 @@ int	ft_strcmp(char *s1, char *s2)
 
 float	compute_disorder(t_stack *a)
 {
-	int		i;
-	int		j;
 	float	mistakes;
 	float	total_pairs;
+	int		i;
+	int		j;
 
 	mistakes = 0;
 	total_pairs = 0;
